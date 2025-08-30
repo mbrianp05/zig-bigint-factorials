@@ -25,15 +25,7 @@ fn countDigits(comptime T: type, x: T) usize {
     };
 }
 
-fn multiplyBigNumxUsize(allocator: std.mem.Allocator, digits: []const u4, factor: usize) ![]u4 {
-    // Skip multiplication by 0
-    if (std.mem.eql(u4, digits, &.{0}) or factor == 0) {
-        const result = try allocator.alloc(u4, 1);
-        result[0] = 0;
-
-        return result;
-    }
-
+fn bigIntUsizeProd(allocator: std.mem.Allocator, digits: []const u4, factor: usize) ![]u4 {
     const factorDigits = countDigits(usize, factor);
 
     // The multiplication product will never be longer than the sum of
@@ -99,7 +91,7 @@ pub fn bigIntegersFactorial(allocator: std.mem.Allocator, x: usize) !?[]const u4
         const temp = factorial;
         defer allocator.free(temp);
 
-        factorial = try multiplyBigNumxUsize(allocator, factorial, num);
+        factorial = try bigIntUsizeProd(allocator, factorial, num);
     }
 
     return factorial;
