@@ -80,7 +80,7 @@ fn bigIntUsizeProd(allocator: std.mem.Allocator, digits: []const u4, factor: usi
     return result;
 }
 
-pub fn bigIntegersFactorial(allocator: std.mem.Allocator, x: usize) !?[]const u4 {
+pub fn bigIntFactorial(allocator: std.mem.Allocator, x: usize) !?[]const u4 {
     var factorial = try allocator.alloc(u4, 2);
     @memset(factorial, 1);
 

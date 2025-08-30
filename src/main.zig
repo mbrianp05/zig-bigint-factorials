@@ -23,7 +23,7 @@ pub fn main() !void {
 
     // BENCHMARK
     const start = std.time.nanoTimestamp();
-    const factorial = try root.bigIntegersFactorial(allocator, n);
+    const factorial = try root.bigIntFactorial(allocator, n);
     const end = std.time.nanoTimestamp();
 
     if (factorial) |result| {
