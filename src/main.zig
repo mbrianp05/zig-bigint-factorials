@@ -18,17 +18,26 @@ pub fn main() !void {
     const allocator = gpa.allocator();
     const n = 1000;
 
-    // BENCHMARK
-    const start = std.time.nanoTimestamp();
-    const factorial = try root.bigIntegersFactorial(allocator, n);
-    const end = std.time.nanoTimestamp();
+    var average: f128 = 0;
 
-    if (factorial) |result| {
-        defer allocator.free(result);
+    for (0..200) |_| {
+        // BENCHMARK
+        const start = std.time.nanoTimestamp();
+        const factorial = try root.bigIntegersFactorial(allocator, n);
+        const end = std.time.nanoTimestamp();
 
-        const elapsed = end - start;
-        const elapsedInSeconds = @as(f128, @floatFromInt(elapsed)) / @as(f128, @floatFromInt(std.time.ns_per_s));
+        if (factorial) |result| {
+            defer allocator.free(result);
 
-        printResult(n, result, elapsedInSeconds);
+            const elapsed = end - start;
+            const elapsedInSeconds = @as(f128, @floatFromInt(elapsed)) / @as(f128, @floatFromInt(std.time.ns_per_s));
+
+            average += elapsedInSeconds;
+            average /= 2;
+
+            // printResult(n, result, elapsedInSeconds);
+        }
     }
+
+    std.debug.print("Average run benchmark: {d}", .{average});
 }

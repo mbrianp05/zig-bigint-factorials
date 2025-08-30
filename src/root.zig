@@ -3,9 +3,8 @@ const std = @import("std");
 fn countDigits(comptime T: type, x: T) usize {
     // Check if its a integer type (i32, i64, u32, etc)
     comptime {
-        switch (@typeInfo(T)) {
-            .int => {},
-            else => @compileError("Only integer types allowed"),
+        if (@typeInfo(T) != .int) {
+            @compileError("Only integer types allowed");
         }
     }
 
@@ -37,22 +36,21 @@ fn multiplyBigNumxUsize(allocator: std.mem.Allocator, digits: []const u4, factor
 
     const factorDigits = countDigits(usize, factor);
 
-    // Product result will never have more digits than the sum of
+    // The multiplication product will never be longer than the sum of
     // the digits of its factors
     var result = try allocator.alloc(u4, factorDigits + digits.len);
-    // Index cannot be usize so we can interate all the way down up to 0
-    // when it reaches 0 (index -= 1) executes and it goes -1 so it'd overflow
+    // Index cannot be be usize to allow the iteration all the way down to 0
+    // once it hits 0, index -= 1 executes and it becomes -1 so it'd overflow
     var index: isize = @intCast(result.len - 1);
 
-    // Every digit has to be set to 0
-    // this chills the impl
+    // Every digit has to be set to 0. This chills impl
     @memset(result, 0);
 
-    // Keep record of the last multiplication carry
+    // Keep record of the last multiplication excess
     var carry: usize = 0;
 
     while (index >= 0) : (index -= 1) {
-        // If we haven't run out of digits
+        // If we haven't run out of digits to multiply
         // then we multiply it by its factor and sum the last carry
         if (index >= factorDigits) {
             const digitIndex = @as(usize, @intCast(index)) - factorDigits;
