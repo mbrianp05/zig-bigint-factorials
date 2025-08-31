@@ -19,8 +19,6 @@ pub fn main() !void {
 
     const n = 1000;
 
-    var average: f128 = 0;
-
     // BENCHMARK
     const start = std.time.nanoTimestamp();
     const factorial = try root.bigIntFactorial(allocator, n);
@@ -31,9 +29,6 @@ pub fn main() !void {
 
         const elapsed = end - start;
         const elapsedInSeconds = @as(f128, @floatFromInt(elapsed)) / @as(f128, @floatFromInt(std.time.ns_per_s));
-
-        average += elapsedInSeconds;
-        average /= 2;
 
         printResult(n, result, elapsedInSeconds);
     }

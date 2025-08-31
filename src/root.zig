@@ -8,6 +8,7 @@ fn countDigits(comptime T: type, x: T) usize {
         }
     }
 
+    // This is a bit more optimal than dividing by ten
     return switch (x) {
         1...9 => 1,
         10...99 => 2,
@@ -21,7 +22,8 @@ fn countDigits(comptime T: type, x: T) usize {
         1000_000_000...9999_999_999 => 10,
         10_000_000_000...99_999_999_999 => 11,
         100_000_000_000...999_999_999_999 => 12,
-        else => 13,
+        1_000_000_000_000...9_999_999_999_999 => 13,
+        else => 14,
     };
 }
 
@@ -81,7 +83,7 @@ fn bigIntUsizeProd(allocator: std.mem.Allocator, digits: []const u4, factor: usi
 }
 
 pub fn bigIntFactorial(allocator: std.mem.Allocator, x: usize) !?[]const u4 {
-    var factorial = try allocator.alloc(u4, 2);
+    var factorial = try allocator.alloc(u4, 1);
     @memset(factorial, 1);
 
     if (x < 0) return null;
